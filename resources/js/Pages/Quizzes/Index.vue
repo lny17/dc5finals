@@ -68,15 +68,13 @@ const featuredStats = computed(() => {
     const attempts = props.attempts || [];
 
     const activeCount = quizzes.filter((quiz) => quiz.is_active).length;
-    const averageDuration = quizzes.length
-        ? Math.round(quizzes.reduce((sum, quiz) => sum + (quiz.duration_minutes || 0), 0) / quizzes.length)
-        : 0;
+    const upcomingCount = quizzes.filter((quiz) => !getQuizWindow(quiz).hasStarted && !getQuizWindow(quiz).hasEnded).length;
     const passedAttempts = attempts.filter((attempt) => attempt.is_passed).length;
 
     return {
         totalQuizzes: quizzes.length,
         activeCount,
-        averageDuration,
+        upcomingCount,
         passedAttempts
     };
 });
@@ -84,7 +82,6 @@ const featuredStats = computed(() => {
 const form = useForm({
     title: '',
     description: '',
-    duration_minutes: 30,
     total_questions: 10,
     passing_score: 7,
     start_date: '',
@@ -189,8 +186,8 @@ onUnmounted(() => {
                                     <p class="mt-2 text-2xl font-bold text-white lg:text-3xl">{{ featuredStats.activeCount }}</p>
                                 </div>
                                 <div class="rounded-xl bg-white/10 p-4">
-                                    <p class="text-xs uppercase tracking-wider text-cyan-100">Avg. Time</p>
-                                    <p class="mt-2 text-2xl font-bold text-white lg:text-3xl">{{ featuredStats.averageDuration }}m</p>
+                                    <p class="text-xs uppercase tracking-wider text-cyan-100">Upcoming</p>
+                                    <p class="mt-2 text-2xl font-bold text-white lg:text-3xl">{{ featuredStats.upcomingCount }}</p>
                                 </div>
                                 <div class="rounded-xl bg-white/10 p-4">
                                     <p class="text-xs uppercase tracking-wider text-cyan-100">Passed</p>
@@ -262,13 +259,6 @@ onUnmounted(() => {
                                     <span class="text-sm text-slate-500">Questions</span>
                                     <span class="rounded-full px-3 py-1 text-xs font-semibold text-sky-700" style="background-color: #e0f2fe;">
                                         {{ quiz.questions_count }} items
-                                    </span>
-                                </div>
-
-                                <div class="flex items-center justify-between rounded-xl px-3 py-3" style="background-color: #f8fbfd;">
-                                    <span class="text-sm text-slate-500">Duration</span>
-                                    <span class="rounded-full px-3 py-1 text-xs font-semibold text-cyan-700" style="background-color: #cffafe;">
-                                        {{ quiz.duration_minutes }} mins
                                     </span>
                                 </div>
 
@@ -458,12 +448,6 @@ onUnmounted(() => {
                     </div>
 
                     <div class="grid gap-4 md:grid-cols-2">
-                        <div>
-                            <label class="mb-2 block text-sm font-medium text-slate-700">Duration (minutes)</label>
-                            <input v-model="form.duration_minutes" type="number" min="1" max="300" class="w-full rounded-xl border px-4 py-3 text-sm text-slate-700" style="border-color: #cbdbe5; background-color: #f8fbfd;">
-                            <div v-if="form.errors.duration_minutes" class="mt-1 text-sm text-red-500">{{ form.errors.duration_minutes }}</div>
-                        </div>
-
                         <div>
                             <label class="mb-2 block text-sm font-medium text-slate-700">Total Questions</label>
                             <input v-model="form.total_questions" type="number" min="1" max="200" class="w-full rounded-xl border px-4 py-3 text-sm text-slate-700" style="border-color: #cbdbe5; background-color: #f8fbfd;">

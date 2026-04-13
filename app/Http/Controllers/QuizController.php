@@ -47,7 +47,13 @@ class QuizController extends Controller
      */
     public function store(QuizStoreRequest $request)
     {
-        $quiz = Quiz::create($request->validated());
+        $validated = $request->validated();
+        $validated['duration_minutes'] = max(
+            1,
+            (int) now()->parse($validated['start_date'])->diffInMinutes(now()->parse($validated['end_date']))
+        );
+
+        $quiz = Quiz::create($validated);
 
         return redirect()->route('quizzes.index')
             ->with('success', 'Quiz created successfully!');
@@ -136,10 +142,8 @@ class QuizController extends Controller
             return redirect()->route('quiz.results', $attempt->id);
         }
 
-        $durationEndsAt = $attempt->started_at->copy()->addMinutes($attempt->quiz->duration_minutes);
         $scheduledEndsAt = $attempt->quiz->end_date;
-        $timeRemaining = $durationEndsAt->lessThan($scheduledEndsAt) ? $durationEndsAt : $scheduledEndsAt;
-        $timeRemainingSeconds = max(0, $timeRemaining->timestamp - now()->timestamp);
+        $timeRemainingSeconds = max(0, $scheduledEndsAt->timestamp - now()->timestamp);
 
         if ($timeRemainingSeconds <= 0) {
             return $this->autoSubmit($attempt);

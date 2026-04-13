@@ -57,7 +57,6 @@ class AdminExaminationController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'duration_minutes' => ['required', 'integer', 'min:1', 'max:300'],
             'total_questions' => ['required', 'integer', 'min:1'],
             'passing_score' => ['required', 'integer', 'min:1', 'lte:total_questions'],
             'start_date' => ['required', 'date'],
@@ -81,7 +80,10 @@ class AdminExaminationController extends Controller
             $examination = Examination::create([
                 'title' => $validated['title'],
                 'description' => $validated['description'] ?? '',
-                'duration_minutes' => $validated['duration_minutes'],
+                'duration_minutes' => max(
+                    1,
+                    (int) now()->parse($validated['start_date'])->diffInMinutes(now()->parse($validated['end_date']))
+                ),
                 'total_questions' => $validated['total_questions'],
                 'passing_score' => $validated['passing_score'],
                 'start_date' => $validated['start_date'],
@@ -147,7 +149,6 @@ class AdminExaminationController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'duration_minutes' => ['required', 'integer', 'min:1', 'max:300'],
             'total_questions' => ['required', 'integer', 'min:1'],
             'passing_score' => ['required', 'integer', 'min:1', 'lte:total_questions'],
             'start_date' => ['required', 'date'],
@@ -158,6 +159,10 @@ class AdminExaminationController extends Controller
         ]);
 
         $validated['description'] = $validated['description'] ?? '';
+        $validated['duration_minutes'] = max(
+            1,
+            (int) now()->parse($validated['start_date'])->diffInMinutes(now()->parse($validated['end_date']))
+        );
 
         $examination->update($validated);
 

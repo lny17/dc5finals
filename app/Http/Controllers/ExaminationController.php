@@ -181,10 +181,8 @@ class ExaminationController extends Controller
             }
 
             // Calculate time remaining
-            $durationEndsAt = $attempt->started_at->copy()->addMinutes($attempt->examination->duration_minutes);
             $scheduledEndsAt = $attempt->examination->end_date;
-            $timeRemaining = $durationEndsAt->lessThan($scheduledEndsAt) ? $durationEndsAt : $scheduledEndsAt;
-            $timeRemainingSeconds = max(0, $timeRemaining->timestamp - now()->timestamp);
+            $timeRemainingSeconds = max(0, $scheduledEndsAt->timestamp - now()->timestamp);
 
             // If time is up, auto-submit
             if ($timeRemainingSeconds <= 0) {
@@ -205,7 +203,6 @@ class ExaminationController extends Controller
                 'attempt' => $attempt,
                 'questions' => $questions,
                 'timeRemaining' => $timeRemainingSeconds,
-                'duration' => $attempt->examination->duration_minutes,
                 'isProctored' => $attempt->examination->is_proctored ?? false,
                 'savedAnswers' => $savedAnswers,
                 'scheduledEnd' => $attempt->examination->end_date?->toIso8601String(),

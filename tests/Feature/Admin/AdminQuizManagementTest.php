@@ -47,7 +47,6 @@ class AdminQuizManagementTest extends TestCase
 
         $this->assertDatabaseHas('quizzes', [
             'title' => 'Mathematics 101',
-            'duration_minutes' => 60,
             'total_questions' => 1,
             'passing_score' => 1,
         ]);

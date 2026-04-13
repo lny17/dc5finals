@@ -75,9 +75,7 @@ class Examination extends Model
 
     public function availableAttemptSeconds(): int
     {
-        $durationSeconds = max(0, (int) $this->duration_minutes * 60);
-
-        return min($durationSeconds, $this->secondsUntilEnd());
+        return $this->secondsUntilEnd();
     }
 
     public function getRandomQuestions($count = null)

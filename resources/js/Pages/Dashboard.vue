@@ -355,7 +355,6 @@ const completionRate = computed(() => {
                                     <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Quiz</th>
                                     <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Score</th>
                                     <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Date</th>
-                                    <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Duration</th>
                                     <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500"></th>
                                 </tr>
                             </thead>
@@ -378,7 +377,6 @@ const completionRate = computed(() => {
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-sm text-slate-500">{{ attempt.completed_at || attempt.created_at }}</td>
-                                    <td class="px-6 py-4 text-sm text-slate-500">{{ attempt.duration || 'N/A' }}</td>
                                     <td class="px-6 py-4 text-sm">
                                         <Link :href="`/quiz/results/${attempt.id}`" class="font-semibold hover:underline" style="color: #0f766e;">
                                             View Details →

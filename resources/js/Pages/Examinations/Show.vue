@@ -131,16 +131,18 @@ onUnmounted(() => {
                                     <div class="text-xs text-slate-500">Questions</div>
                                 </div>
                                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-                                    <div class="text-2xl font-bold" style="color: #0f766e;">{{ examination.duration_minutes }}</div>
-                                    <div class="text-xs text-slate-500">Minutes</div>
-                                </div>
-                                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
                                     <div class="text-2xl font-bold" style="color: #0f766e;">{{ examination.passing_score }}/{{ examination.total_questions }}</div>
                                     <div class="text-xs text-slate-500">Passing Score</div>
                                 </div>
                                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
                                     <div class="text-2xl font-bold" style="color: #0f766e;">{{ examination.max_attempts }}</div>
                                     <div class="text-xs text-slate-500">Max Attempts</div>
+                                </div>
+                                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+                                    <div class="text-2xl font-bold" style="color: #0f766e;">
+                                        {{ new Date(examination.end_date).toLocaleDateString('en-PH', { timeZone: philippineTimeZone }) }}
+                                    </div>
+                                    <div class="text-xs text-slate-500">Deadline</div>
                                 </div>
                             </div>
 

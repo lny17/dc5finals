@@ -212,8 +212,8 @@ onMounted(async () => {
                             <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
                                 {{ quiz.questions_count }} Questions
                             </span>
-                            <span class="rounded-full bg-cyan-100 px-3 py-1 text-xs font-semibold text-cyan-700">
-                                {{ quiz.duration_minutes }} mins
+                            <span class="rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700">
+                                Ends {{ new Date(quiz.end_date).toLocaleDateString('en-PH', { timeZone: 'Asia/Manila' }) }}
                             </span>
                         </div>
                         <Link

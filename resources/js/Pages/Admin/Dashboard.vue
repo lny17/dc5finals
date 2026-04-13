@@ -287,8 +287,6 @@ const formatDate = (value) => {
                                         <div class="flex flex-wrap gap-3 mt-2 text-xs text-slate-500">
                                             <span>{{ quiz.total_questions }} questions</span>
                                             <span>•</span>
-                                            <span>{{ quiz.duration_minutes }} mins</span>
-                                            <span>•</span>
                                             <span>Passing: {{ quiz.passing_score }}</span>
                                             <span>•</span>
                                             <span>{{ quiz.attempts_count || 0 }} attempts</span>
@@ -343,8 +341,6 @@ const formatDate = (value) => {
                                         <p class="text-sm text-slate-500 line-clamp-1">{{ examination.description || 'No description' }}</p>
                                         <div class="flex flex-wrap gap-3 mt-2 text-xs text-slate-500">
                                             <span>{{ examination.total_questions }} questions</span>
-                                            <span>•</span>
-                                            <span>{{ examination.duration_minutes }} mins</span>
                                             <span>•</span>
                                             <span>Passing: {{ examination.passing_score }}</span>
                                             <span>•</span>

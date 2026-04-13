@@ -139,7 +139,6 @@ class AdminQuizController extends Controller
             'title' => ['nullable', 'string', 'max:255', 'required_without:subject_name'],
             'subject_name' => ['nullable', 'string', 'max:255', 'required_without:title'],
             'description' => ['nullable', 'string'],
-            'duration_minutes' => ['required', 'integer', 'min:1', 'max:300'],
             'total_questions' => ['required', 'integer', 'min:1', 'max:200'],
             'passing_score' => ['required', 'integer', 'min:1', 'lte:total_questions'],
             'start_date' => ['required', 'date'],
@@ -158,6 +157,10 @@ class AdminQuizController extends Controller
     {
         $validated['title'] = trim((string) ($validated['title'] ?? $validated['subject_name'] ?? ''));
         $validated['description'] = (string) ($validated['description'] ?? '');
+        $validated['duration_minutes'] = max(
+            1,
+            (int) now()->parse($validated['start_date'])->diffInMinutes(now()->parse($validated['end_date']))
+        );
         unset($validated['subject_name']);
 
         if ($validated['title'] === '') {

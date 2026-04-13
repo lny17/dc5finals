@@ -196,10 +196,6 @@ watch(flashSuccess, (message) => {
                                     <div class="text-xs text-slate-500">Questions</div>
                                 </div>
                                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-                                    <div class="text-2xl font-bold" style="color: #0f766e;">{{ quiz.duration_minutes }}</div>
-                                    <div class="text-xs text-slate-500">Minutes</div>
-                                </div>
-                                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
                                     <div class="text-2xl font-bold" style="color: #0f766e;">{{ quiz.passing_score }}/{{ quiz.total_questions }}</div>
                                     <div class="text-xs text-slate-500">Passing Score</div>
                                 </div>
@@ -208,6 +204,12 @@ watch(flashSuccess, (message) => {
                                         {{ new Date(quiz.end_date).toLocaleDateString('en-PH', { timeZone: philippineTimeZone }) }}
                                     </div>
                                     <div class="text-xs text-slate-500">Deadline</div>
+                                </div>
+                                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+                                    <div class="text-2xl font-bold" style="color: #0f766e;">
+                                        {{ new Date(quiz.start_date).toLocaleDateString('en-PH', { timeZone: philippineTimeZone }) }}
+                                    </div>
+                                    <div class="text-xs text-slate-500">Starts</div>
                                 </div>
                             </div>
 

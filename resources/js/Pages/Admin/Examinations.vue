@@ -530,7 +530,7 @@ const getDefaultPassingScore = (totalQuestions) => {
 };
 
 const createForm = useForm({
-    _token: csrfToken, title: '', description: '', duration_minutes: 60,
+    _token: csrfToken, title: '', description: '',
     passing_score: getDefaultPassingScore(10), max_attempts: 1, start_date: '', end_date: '',
     is_proctored: false, is_active: true, question_types: ['multiple_choice'],
     questions_per_type: { multiple_choice: 10, true_false: 5, identification: 5 },
@@ -538,7 +538,7 @@ const createForm = useForm({
 });
 
 const editForm = useForm({
-    _token: csrfToken, title: '', description: '', duration_minutes: 60,
+    _token: csrfToken, title: '', description: '',
     total_questions: 1, passing_score: 1, start_date: '', end_date: '',
     max_attempts: 1, is_proctored: false, is_active: true,
 });
@@ -668,7 +668,7 @@ const handleSubmit = () => {
 const editExamination = (examination) => {
     editingExaminationId.value = examination.id; editForm._token = csrfToken;
     editForm.title = examination.title ?? ''; editForm.description = examination.description ?? '';
-    editForm.duration_minutes = examination.duration_minutes ?? 60; editForm.total_questions = examination.total_questions ?? 1;
+    editForm.total_questions = examination.total_questions ?? 1;
     editForm.passing_score = examination.passing_score ?? 1; editForm.start_date = formatForDateTimeLocal(examination.start_date);
     editForm.end_date = formatForDateTimeLocal(examination.end_date); editForm.max_attempts = examination.max_attempts ?? 1;
     editForm.is_proctored = Boolean(examination.is_proctored); editForm.is_active = Boolean(examination.is_active);

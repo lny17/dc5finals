@@ -62,7 +62,6 @@ const createForm = useForm({
     _token: csrfToken,
     subject_name: '',
     description: '',
-    duration_minutes: 60,
     passing_score: getDefaultPassingScore(10),
     start_date: '',
     end_date: '',
@@ -78,7 +77,6 @@ const editForm = useForm({
     _token: csrfToken,
     subject_name: '',
     description: '',
-    duration_minutes: 60,
     total_questions: 1,
     passing_score: 1,
     start_date: '',
@@ -201,7 +199,6 @@ const openCreateModal = () => {
     showCreateModal.value = true; currentStep.value = 0; createdQuestions.value = [];
     const now = new Date(); const nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
     createForm.start_date = now.toISOString().slice(0, 16); createForm.end_date = nextWeek.toISOString().slice(0, 16);
-    createForm.duration_minutes = 60;
     createForm.passing_score = getDefaultPassingScore(totalPlannedQuestions.value);
     createForm.clearErrors();
     resetCurrentQuestion();
@@ -211,7 +208,6 @@ const closeCreateModal = () => {
     showCreateModal.value = false; createForm.reset(); createForm.question_types = ['multiple_choice'];
     createForm.questions_per_type = { multiple_choice: 10, true_false: 5, identification: 5 };
     createForm.manual_questions = []; createForm.selected_question_ids = []; createForm.total_questions = 0;
-    createForm.duration_minutes = 60;
     createForm.clearErrors();
     createdQuestions.value = []; errors.value = {}; validationErrors.value = []; editingIndex.value = -1; showPreview.value = false;
 };
@@ -227,7 +223,6 @@ const editQuiz = (quiz) => {
     editingQuizId.value = quiz.id; editForm._token = csrfToken;
     editForm.subject_name = quiz.subject_name ?? quiz.title ?? '';
     editForm.description = quiz.description ?? '';
-    editForm.duration_minutes = quiz.duration_minutes ?? 60;
     editForm.total_questions = quiz.total_questions ?? 1;
     editForm.passing_score = quiz.passing_score ?? 1;
     editForm.start_date = formatForDateTimeLocal(quiz.start_date);
@@ -252,7 +247,7 @@ const handleSubmit = () => {
         preserveScroll: true,
         onSuccess: () => closeCreateModal(),
         onError: () => {
-            if (createForm.errors.duration_minutes || createForm.errors.subject_name || createForm.errors.passing_score || createForm.errors.start_date || createForm.errors.end_date) {
+            if (createForm.errors.subject_name || createForm.errors.passing_score || createForm.errors.start_date || createForm.errors.end_date) {
                 currentStep.value = 0;
             }
         },
@@ -371,10 +366,6 @@ watch(totalPlannedQuestions, (total) => {
 
                             <div class="mt-4 space-y-2">
                                 <div class="flex items-center justify-between text-sm">
-                                    <span class="text-slate-500">Duration:</span>
-                                    <span class="font-medium text-slate-700">{{ quiz.duration_minutes }} mins</span>
-                                </div>
-                                <div class="flex items-center justify-between text-sm">
                                     <span class="text-slate-500">Questions:</span>
                                     <span class="font-medium text-slate-700">{{ quiz.total_questions }}</span>
                                 </div>
@@ -491,11 +482,6 @@ watch(totalPlannedQuestions, (total) => {
                             </div>
 
                             <div class="grid gap-4 md:grid-cols-2">
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-slate-700">Duration (minutes) <span class="text-rose-500">*</span></label>
-                                    <input v-model.number="createForm.duration_minutes" type="number" min="1" max="300" class="w-full rounded-xl border px-4 py-3 text-sm" />
-                                    <p v-if="createForm.errors.duration_minutes" class="mt-1 text-xs text-rose-500">{{ createForm.errors.duration_minutes }}</p>
-                                </div>
                                 <div>
                                     <label class="mb-2 block text-sm font-medium text-slate-700">Passing Score <span class="text-rose-500">*</span></label>
                                     <input v-model.number="createForm.passing_score" type="number" min="1" :max="totalPlannedQuestions" class="w-full rounded-xl border px-4 py-3 text-sm" />
@@ -695,7 +681,6 @@ watch(totalPlannedQuestions, (total) => {
                                 <h4 class="font-semibold text-slate-800 mb-2">Basic Information</h4>
                                 <dl class="space-y-2 text-sm">
                                     <div class="flex justify-between"><dt class="text-slate-600">Subject/Title:</dt><dd class="font-medium text-slate-800">{{ createForm.subject_name }}</dd></div>
-                                    <div class="flex justify-between"><dt class="text-slate-600">Duration:</dt><dd class="font-medium text-slate-800">{{ createForm.duration_minutes }} minutes</dd></div>
                                     <div class="flex justify-between"><dt class="text-slate-600">Passing Score:</dt><dd class="font-medium text-slate-800">{{ createForm.passing_score }}</dd></div>
                                     <div class="flex justify-between"><dt class="text-slate-600">Question Types:</dt><dd class="font-medium text-slate-800">{{ createForm.question_types.map(t => questionTypeLabel(t)).join(', ') }}</dd></div>
                                     <div class="flex justify-between"><dt class="text-slate-600">Status:</dt><dd class="font-medium text-slate-800">{{ createForm.is_active ? 'Active' : 'Inactive' }}</dd></div>
@@ -741,7 +726,6 @@ watch(totalPlannedQuestions, (total) => {
                         <div><label class="mb-2 block text-sm font-medium text-slate-700">Subject Name/Title <span class="text-rose-500">*</span></label><input v-model="editForm.subject_name" type="text" class="w-full rounded-xl border px-4 py-3 text-sm" /><p v-if="editForm.errors.subject_name" class="mt-1 text-xs text-rose-500">{{ editForm.errors.subject_name }}</p></div>
                         <div><label class="mb-2 block text-sm font-medium text-slate-700">Description</label><textarea v-model="editForm.description" rows="3" class="w-full rounded-xl border px-4 py-3 text-sm"></textarea></div>
                         <div class="grid gap-4 md:grid-cols-2">
-                            <div><label class="mb-2 block text-sm font-medium text-slate-700">Duration (minutes)</label><input v-model.number="editForm.duration_minutes" type="number" min="1" max="300" class="w-full rounded-xl border px-4 py-3 text-sm" /></div>
                             <div><label class="mb-2 block text-sm font-medium text-slate-700">Passing Score</label><input v-model.number="editForm.passing_score" type="number" min="1" :max="editForm.total_questions || 1" class="w-full rounded-xl border px-4 py-3 text-sm" /></div>
                             <div><label class="mb-2 block text-sm font-medium text-slate-700">Total Questions</label><input v-model.number="editForm.total_questions" type="number" min="1" class="w-full rounded-xl border px-4 py-3 text-sm" /></div>
                             <div><label class="mb-2 block text-sm font-medium text-slate-700">Start Date</label><input v-model="editForm.start_date" type="datetime-local" class="w-full rounded-xl border px-4 py-3 text-sm" /></div>
