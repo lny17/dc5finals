@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    background-color: #eef4f7;
+    overscroll-behavior-y: none;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#app {
+    min-height: 100vh;
+}
