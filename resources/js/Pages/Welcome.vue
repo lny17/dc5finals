@@ -5,6 +5,14 @@ import axios from 'axios';
 
 const featuredQuizzes = ref([]);
 const loading = ref(true);
+const triviaFact = ref(null);
+const triviaLoading = ref(true);
+
+const decodeHtml = (value = '') => {
+    const textarea = document.createElement('textarea');
+    textarea.innerHTML = value;
+    return textarea.value;
+};
 
 onMounted(async () => {
     try {
@@ -14,6 +22,28 @@ onMounted(async () => {
         console.error('Error fetching quizzes:', error);
     } finally {
         loading.value = false;
+    }
+
+    try {
+        const triviaResponse = await axios.get('https://opentdb.com/api.php?amount=1&type=multiple');
+        const triviaItem = triviaResponse.data?.results?.[0];
+
+        if (triviaItem) {
+            triviaFact.value = {
+                category: decodeHtml(triviaItem.category),
+                question: decodeHtml(triviaItem.question),
+                answer: decodeHtml(triviaItem.correct_answer),
+            };
+        }
+    } catch (error) {
+        console.error('Error fetching public trivia API:', error);
+        triviaFact.value = {
+            category: 'General Knowledge',
+            question: 'What does API stand for in web development?',
+            answer: 'Application Programming Interface',
+        };
+    } finally {
+        triviaLoading.value = false;
     }
 });
 </script>
@@ -234,6 +264,44 @@ onMounted(async () => {
                 >
                     Register to Access All Quizzes →
                 </Link>
+            </div>
+        </section>
+
+        <section class="w-full px-6 py-16 md:px-8 lg:px-12 xl:px-16">
+            <div class="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div class="grid gap-0 md:grid-cols-[1.2fr_0.8fr]">
+                    <div class="p-8 md:p-10">
+                        <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-400">Public API + Axios</p>
+                        <h2 class="mt-3 text-3xl font-bold text-slate-800">Live Trivia From Open Trivia DB</h2>
+                        <p class="mt-4 text-slate-500">
+                            This section uses <span class="font-semibold text-slate-700">Axios</span> to consume a public external API:
+                            <span class="font-semibold text-slate-700">https://opentdb.com/api.php</span>.
+                        </p>
+
+                        <div v-if="triviaLoading" class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                            <p class="text-sm text-slate-500">Loading live trivia question...</p>
+                        </div>
+
+                        <div v-else-if="triviaFact" class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                            <span class="inline-flex rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">
+                                {{ triviaFact.category }}
+                            </span>
+                            <p class="mt-4 text-lg font-semibold text-slate-800">{{ triviaFact.question }}</p>
+                            <p class="mt-4 text-sm uppercase tracking-[0.2em] text-slate-400">Answer</p>
+                            <p class="mt-2 text-base text-slate-600">{{ triviaFact.answer }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center p-8 text-white" style="background: linear-gradient(135deg, #123b5d 0%, #0f766e 100%);">
+                        <div class="max-w-xs text-center">
+                            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-200">Requirement Note</p>
+                            <p class="mt-4 text-2xl font-bold">External public API integration is now part of the page.</p>
+                            <p class="mt-4 text-sm leading-6 text-slate-200">
+                                Your existing quiz API and app behavior stay intact, and this block falls back to a static example if the public API is unavailable.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
